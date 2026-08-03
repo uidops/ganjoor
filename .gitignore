@@ -1,0 +1,9 @@
+.DS_Store
+DerivedData/
+build/
+dist/*.dmg
+dist/*.zip
+dist/dmg-root/
+*.xcuserstate
+*.xcscmblueprint
+xcuserdata/

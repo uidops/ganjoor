@@ -10,12 +10,6 @@ struct ContentView: View {
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.trailing)
-
-            Divider()
-
-            Text("ویجت هر دقیقه درخواست تازه‌ای به c.ganjoor.net می‌فرستد و بیت و نام شاعر را نمایش می‌دهد.")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.trailing)
         }
         .environment(\.layoutDirection, .rightToLeft)
         .padding(32)

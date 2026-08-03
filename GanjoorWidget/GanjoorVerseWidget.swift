@@ -27,12 +27,13 @@ struct GanjoorProvider: TimelineProvider {
 
 struct GanjoorVerseWidgetView: View {
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var renderingMode
 
     let entry: GanjoorEntry
 
     var body: some View {
         ZStack {
-            Color(red: 0.98, green: 0.965, blue: 0.925)
+            widgetBackgroundColor
 
             VStack(alignment: .trailing, spacing: spacing) {
                 VStack(alignment: .trailing, spacing: 6) {
@@ -40,7 +41,7 @@ struct GanjoorVerseWidgetView: View {
                     Text(entry.verse.secondLine)
                 }
                 .font(verseFont)
-                .foregroundStyle(Color(red: 0.13, green: 0.12, blue: 0.11))
+                .foregroundStyle(verseColor)
                 .lineLimit(lineLimit)
                 .minimumScaleFactor(0.72)
                 .multilineTextAlignment(.trailing)
@@ -50,7 +51,7 @@ struct GanjoorVerseWidgetView: View {
 
                 Text(entry.verse.poet)
                     .font(poetFont)
-                    .foregroundStyle(Color(red: 0.30, green: 0.45, blue: 0.39))
+                    .foregroundStyle(poetColor)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -60,8 +61,20 @@ struct GanjoorVerseWidgetView: View {
         .environment(\.layoutDirection, .rightToLeft)
         .widgetURL(entry.verse.sourceURL)
         .containerBackground(for: .widget) {
-            Color(red: 0.98, green: 0.965, blue: 0.925)
+            widgetBackgroundColor
         }
+    }
+
+    private var widgetBackgroundColor: Color {
+        Color(red: 0.98, green: 0.965, blue: 0.925)
+    }
+
+    private var verseColor: Color {
+        renderingMode == .fullColor ? Color(red: 0.13, green: 0.12, blue: 0.11) : .primary
+    }
+
+    private var poetColor: Color {
+        renderingMode == .fullColor ? Color(red: 0.30, green: 0.45, blue: 0.39) : .secondary
     }
 
     private var padding: CGFloat {
@@ -103,6 +116,7 @@ struct GanjoorVerseWidget: Widget {
         .configurationDisplayName("Ganjoor")
         .description("نمایش یک بیت تازه از گنجور")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .containerBackgroundRemovable(false)
     }
 }
 

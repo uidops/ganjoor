@@ -23,10 +23,14 @@ apart.
 
 ## Install
 
-Download the latest DMG from
-[Releases](https://github.com/uidops/ganjoor/releases/latest), drag `Ganjoor.app`
-to Applications, open it once, then add the Ganjoor widget from macOS widget
-editing.
+```sh
+brew install --cask uidops/brewops/ganjoor
+```
+
+Or download the latest DMG from
+[Releases](https://github.com/uidops/ganjoor/releases/latest).
+
+Open `Ganjoor.app` once, then add the Ganjoor widget from macOS widget editing.
 
 ## Build
 

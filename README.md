@@ -1,26 +1,50 @@
-# Ganjoor macOS Widget
+<p align="center">
+  <img src="Ganjoor/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" alt="Ganjoor app icon">
+</p>
 
-A small SwiftUI + WidgetKit macOS app that shows a fresh beyt from Ganjoor.
+<h1 align="center">Ganjoor</h1>
 
-The widget sends a `GET` request to:
+<p align="center">
+  A quiet macOS Tahoe widget for a fresh verse from Ganjoor.
+</p>
 
-```text
-https://c.ganjoor.net/beyt.php
+<p align="center">
+  <a href="https://github.com/uidops/ganjoor/releases/latest">Download</a>
+  &middot;
+  <a href="LICENSE">MIT License</a>
+</p>
+
+---
+
+Ganjoor is a small SwiftUI and WidgetKit app for macOS. It fetches a verse from
+`https://c.ganjoor.net/beyt.php`, cleans Ganjoor's JavaScript/HTML response, and
+renders the poem in a desktop widget with RTL verse text and the poet name set
+apart.
+
+## Install
+
+Download the latest DMG from
+[Releases](https://github.com/uidops/ganjoor/releases/latest), drag `Ganjoor.app`
+to Applications, open it once, then add the Ganjoor widget from macOS widget
+editing.
+
+## Build
+
+```sh
+xcodebuild \
+  -project GanjoorTahoeWidget.xcodeproj \
+  -scheme Ganjoor \
+  -configuration Release \
+  -derivedDataPath build \
+  CODE_SIGN_STYLE=Manual \
+  CODE_SIGN_IDENTITY=- \
+  DEVELOPMENT_TEAM= \
+  CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
+  clean build
 ```
 
-It extracts the verse lines and poet name from Ganjoor's JavaScript response, decodes HTML entities such as `&#x200C;`, strips markup, and asks WidgetKit to reload every minute.
+## Notes
 
-## Requirements
-
-- macOS Tahoe 26.6 or later
-- Xcode with the macOS 26 SDK
-
-## Run
-
-1. Open `GanjoorTahoeWidget.xcodeproj` in Xcode.
-2. Select the `Ganjoor` scheme.
-3. Set your signing team if Xcode asks for one.
-4. Build and run the app once.
-5. Add the `Ganjoor` widget to the desktop from macOS widget editing.
-
-WidgetKit refreshes are budgeted by macOS. The widget requests a new timeline entry every 60 seconds, but the system may occasionally coalesce background reloads.
+- Requires macOS Tahoe 26.6 or later.
+- The widget asks WidgetKit for a new timeline roughly once per minute.
+- macOS may coalesce background refreshes depending on system conditions.

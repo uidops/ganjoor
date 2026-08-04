@@ -24,6 +24,7 @@ apart.
 ## Install
 
 ```sh
+brew tap uidops/brewops
 brew install --cask uidops/brewops/ganjoor
 ```
 

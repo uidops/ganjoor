@@ -40,6 +40,7 @@ struct GanjoorVerseWidgetView: View {
                     Text(entry.verse.firstLine)
                     Text(entry.verse.secondLine)
                 }
+                .environment(\.layoutDirection, .rightToLeft)
                 .font(verseFont)
                 .foregroundStyle(verseColor)
                 .lineLimit(lineLimit)
@@ -54,11 +55,12 @@ struct GanjoorVerseWidgetView: View {
                     .foregroundStyle(poetColor)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
+                    .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(padding)
         }
-        .environment(\.layoutDirection, .rightToLeft)
+        .environment(\.layoutDirection, .leftToRight)
         .widgetURL(entry.verse.sourceURL)
         .containerBackground(for: .widget) {
             widgetBackgroundColor

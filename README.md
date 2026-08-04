@@ -21,6 +21,10 @@ Ganjoor is a small SwiftUI and WidgetKit app for macOS. It fetches a verse from
 renders the poem in a desktop widget with RTL verse text and the poet name set
 apart.
 
+<p align="center">
+  <img src="docs/assets/screenshot.png" width="720" alt="Ganjoor widget screenshot">
+</p>
+
 ## Install
 
 ```sh

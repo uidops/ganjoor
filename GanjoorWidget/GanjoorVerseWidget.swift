@@ -27,7 +27,6 @@ struct GanjoorProvider: TimelineProvider {
 
 struct GanjoorVerseWidgetView: View {
     @Environment(\.widgetFamily) private var family
-    @Environment(\.widgetRenderingMode) private var renderingMode
 
     let entry: GanjoorEntry
 
@@ -72,11 +71,11 @@ struct GanjoorVerseWidgetView: View {
     }
 
     private var verseColor: Color {
-        renderingMode == .fullColor ? Color(red: 0.13, green: 0.12, blue: 0.11) : .primary
+        Color(red: 0.13, green: 0.12, blue: 0.11)
     }
 
     private var poetColor: Color {
-        renderingMode == .fullColor ? Color(red: 0.30, green: 0.45, blue: 0.39) : .secondary
+        Color(red: 0.30, green: 0.45, blue: 0.39)
     }
 
     private var padding: CGFloat {
